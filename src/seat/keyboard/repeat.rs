@@ -32,14 +32,6 @@ pub(crate) struct RepeatData<T> {
     pub(crate) repeat_token: Option<RegistrationToken>,
 }
 
-impl<T> Drop for RepeatData<T> {
-    fn drop(&mut self) {
-        if let Some(token) = self.repeat_token.take() {
-            self.loop_handle.remove(token);
-        }
-    }
-}
-
 impl SeatState {
     /// Creates a keyboard from a seat.
     ///
