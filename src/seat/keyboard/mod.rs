@@ -762,12 +762,14 @@ where
                                                     let callback = &mut repeat_data.callback;
                                                     let key = &mut repeat_data.current_repeat;
                                                     if key.is_none() {
+                                                        repeat_data.repeat_token = None;
                                                         return TimeoutAction::Drop;
                                                     }
                                                     let key = key.as_mut().unwrap();
                                                     // If surface was closed while focused, no `Leave`
                                                     // event occurred.
                                                     if !key.surface.is_alive() {
+                                                        repeat_data.repeat_token = None;
                                                         return TimeoutAction::Drop;
                                                     }
                                                     key.key.time += if key.is_first {

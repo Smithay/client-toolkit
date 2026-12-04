@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+#### Fixed
+- Fix a panic when a keyboard created with `get_keyboard_with_repeat` is destroyed after a key was pressed on it.
+
 ## 0.21.1 - 2026-07-23
 - Fix trait bound for `WlTouch` dispatch implementation
 
