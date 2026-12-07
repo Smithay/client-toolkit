@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `src/seat/keyboard/mod.rs`."><title>mod.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-0c87338a.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="smithay_client_toolkit" data-themes="" data-resource-suffix="" data-rustdoc-version="1.99.1 (58cf8f9c3 2026-10-13)" data-channel="1.99.1" data-search-js="search-cf4fc35e.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-417ebf0a.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">smithay_client_toolkit/seat/keyboard/</div>mod.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="kw">use </span>std::{
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `src/seat/keyboard/mod.rs`."><title>mod.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-203241e4.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="smithay_client_toolkit" data-themes="" data-resource-suffix="" data-rustdoc-version="1.100.1 (20ddd0171 2026-11-25)" data-channel="1.100.1" data-search-js="search-b167f383.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-1814ead3.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">smithay_client_toolkit/seat/keyboard/</div>mod.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="kw">use </span>std::{
 <a href=#2 id=2 data-nosnippet>2</a>    convert::TryInto,
 <a href=#3 id=3 data-nosnippet>3</a>    env,
 <a href=#4 id=4 data-nosnippet>4</a>    fmt::Debug,
@@ -762,126 +762,128 @@
 <a href=#762 id=762 data-nosnippet>762</a>                                                    <span class="kw">let </span>callback = <span class="kw-2">&amp;mut </span>repeat_data.callback;
 <a href=#763 id=763 data-nosnippet>763</a>                                                    <span class="kw">let </span>key = <span class="kw-2">&amp;mut </span>repeat_data.current_repeat;
 <a href=#764 id=764 data-nosnippet>764</a>                                                    <span class="kw">if </span>key.is_none() {
-<a href=#765 id=765 data-nosnippet>765</a>                                                        <span class="kw">return </span>TimeoutAction::Drop;
-<a href=#766 id=766 data-nosnippet>766</a>                                                    }
-<a href=#767 id=767 data-nosnippet>767</a>                                                    <span class="kw">let </span>key = key.as_mut().unwrap();
-<a href=#768 id=768 data-nosnippet>768</a>                                                    <span class="comment">// If surface was closed while focused, no `Leave`
-<a href=#769 id=769 data-nosnippet>769</a>                                                    // event occurred.
-<a href=#770 id=770 data-nosnippet>770</a>                                                    </span><span class="kw">if </span>!key.surface.is_alive() {
-<a href=#771 id=771 data-nosnippet>771</a>                                                        <span class="kw">return </span>TimeoutAction::Drop;
-<a href=#772 id=772 data-nosnippet>772</a>                                                    }
-<a href=#773 id=773 data-nosnippet>773</a>                                                    key.key.time += <span class="kw">if </span>key.is_first {
-<a href=#774 id=774 data-nosnippet>774</a>                                                        key.is_first = <span class="bool-val">false</span>;
-<a href=#775 id=775 data-nosnippet>775</a>                                                        delay
-<a href=#776 id=776 data-nosnippet>776</a>                                                    } <span class="kw">else </span>{
-<a href=#777 id=777 data-nosnippet>777</a>                                                        gap.as_millis() <span class="kw">as </span>u32
-<a href=#778 id=778 data-nosnippet>778</a>                                                    };
-<a href=#779 id=779 data-nosnippet>779</a>                                                    callback(state, <span class="kw-2">&amp;</span>kbd, key.key.clone());
-<a href=#780 id=780 data-nosnippet>780</a>                                                    TimeoutAction::ToDuration(gap)
-<a href=#781 id=781 data-nosnippet>781</a>                                                },
-<a href=#782 id=782 data-nosnippet>782</a>                                            ) {
-<a href=#783 id=783 data-nosnippet>783</a>                                                repeat_data.repeat_token = <span class="prelude-val">Some</span>(token);
-<a href=#784 id=784 data-nosnippet>784</a>                                            }
-<a href=#785 id=785 data-nosnippet>785</a>                                        }
-<a href=#786 id=786 data-nosnippet>786</a>                                    }
-<a href=#787 id=787 data-nosnippet>787</a>                                }
-<a href=#788 id=788 data-nosnippet>788</a>                            }
-<a href=#789 id=789 data-nosnippet>789</a>
-<a href=#790 id=790 data-nosnippet>790</a>                            <span class="kw">_ </span>=&gt; <span class="macro">unreachable!</span>(),
-<a href=#791 id=791 data-nosnippet>791</a>                        }
-<a href=#792 id=792 data-nosnippet>792</a>                    };
-<a href=#793 id=793 data-nosnippet>793</a>                }
-<a href=#794 id=794 data-nosnippet>794</a>
-<a href=#795 id=795 data-nosnippet>795</a>                WEnum::Unknown(unknown) =&gt; {
-<a href=#796 id=796 data-nosnippet>796</a>                    <span class="macro">log::warn!</span>(target: <span class="string">"sctk"</span>, <span class="string">"{}: compositor sends invalid key state: {:x}"</span>, keyboard.id(), unknown);
-<a href=#797 id=797 data-nosnippet>797</a>                }
-<a href=#798 id=798 data-nosnippet>798</a>            },
-<a href=#799 id=799 data-nosnippet>799</a>
-<a href=#800 id=800 data-nosnippet>800</a>            wl_keyboard::Event::Modifiers {
-<a href=#801 id=801 data-nosnippet>801</a>                serial,
-<a href=#802 id=802 data-nosnippet>802</a>                mods_depressed,
-<a href=#803 id=803 data-nosnippet>803</a>                mods_latched,
-<a href=#804 id=804 data-nosnippet>804</a>                mods_locked,
-<a href=#805 id=805 data-nosnippet>805</a>                group,
-<a href=#806 id=806 data-nosnippet>806</a>            } =&gt; {
-<a href=#807 id=807 data-nosnippet>807</a>                <span class="kw">let </span><span class="kw-2">mut </span>guard = <span class="self">self</span>.xkb_state.lock().unwrap();
-<a href=#808 id=808 data-nosnippet>808</a>
-<a href=#809 id=809 data-nosnippet>809</a>                <span class="kw">let </span>state = <span class="kw">match </span>guard.as_mut() {
-<a href=#810 id=810 data-nosnippet>810</a>                    <span class="prelude-val">Some</span>(state) =&gt; state,
-<a href=#811 id=811 data-nosnippet>811</a>                    <span class="prelude-val">None </span>=&gt; <span class="kw">return</span>,
-<a href=#812 id=812 data-nosnippet>812</a>                };
-<a href=#813 id=813 data-nosnippet>813</a>
-<a href=#814 id=814 data-nosnippet>814</a>                <span class="comment">// Apply the new xkb state with the new modifiers.
-<a href=#815 id=815 data-nosnippet>815</a>                </span><span class="kw">let _ </span>= state.update_mask(mods_depressed, mods_latched, mods_locked, <span class="number">0</span>, <span class="number">0</span>, group);
-<a href=#816 id=816 data-nosnippet>816</a>
-<a href=#817 id=817 data-nosnippet>817</a>                <span class="comment">// Update the currently repeating key if any.
-<a href=#818 id=818 data-nosnippet>818</a>                </span><span class="attr">#[cfg(feature = <span class="string">"calloop"</span>)]
-<a href=#819 id=819 data-nosnippet>819</a>                </span><span class="kw">if let </span><span class="prelude-val">Some</span>(repeat_data) = <span class="self">self</span>.repeat_data.lock().unwrap().as_mut() {
-<a href=#820 id=820 data-nosnippet>820</a>                    <span class="kw">if let </span><span class="prelude-val">Some</span>(<span class="kw-2">mut </span>event) = repeat_data.current_repeat.take() {
-<a href=#821 id=821 data-nosnippet>821</a>                        <span class="comment">// Apply new modifiers to get new utf8.
-<a href=#822 id=822 data-nosnippet>822</a>                        </span>event.key.utf8 = {
-<a href=#823 id=823 data-nosnippet>823</a>                            <span class="kw">let </span><span class="kw-2">mut </span>compose = <span class="self">self</span>.xkb_compose.lock().unwrap();
-<a href=#824 id=824 data-nosnippet>824</a>
-<a href=#825 id=825 data-nosnippet>825</a>                            <span class="kw">match </span>compose.as_mut() {
-<a href=#826 id=826 data-nosnippet>826</a>                                <span class="prelude-val">Some</span>(compose) =&gt; <span class="kw">match </span>compose.feed(event.key.keysym) {
-<a href=#827 id=827 data-nosnippet>827</a>                                    xkb::FeedResult::Ignored =&gt; <span class="prelude-val">None</span>,
-<a href=#828 id=828 data-nosnippet>828</a>                                    xkb::FeedResult::Accepted =&gt; <span class="kw">match </span>compose.status() {
-<a href=#829 id=829 data-nosnippet>829</a>                                        xkb::Status::Composed =&gt; compose.utf8(),
-<a href=#830 id=830 data-nosnippet>830</a>                                        xkb::Status::Nothing =&gt; <span class="prelude-val">Some</span>(
-<a href=#831 id=831 data-nosnippet>831</a>                                            state
-<a href=#832 id=832 data-nosnippet>832</a>                                                .key_get_utf8(KeyCode::new(event.key.raw_code + <span class="number">8</span>)),
-<a href=#833 id=833 data-nosnippet>833</a>                                        ),
-<a href=#834 id=834 data-nosnippet>834</a>                                        <span class="kw">_ </span>=&gt; <span class="prelude-val">None</span>,
-<a href=#835 id=835 data-nosnippet>835</a>                                    },
-<a href=#836 id=836 data-nosnippet>836</a>                                },
-<a href=#837 id=837 data-nosnippet>837</a>
-<a href=#838 id=838 data-nosnippet>838</a>                                <span class="comment">// No compose.
-<a href=#839 id=839 data-nosnippet>839</a>                                </span><span class="prelude-val">None </span>=&gt; {
-<a href=#840 id=840 data-nosnippet>840</a>                                    <span class="prelude-val">Some</span>(state.key_get_utf8(KeyCode::new(event.key.raw_code + <span class="number">8</span>)))
-<a href=#841 id=841 data-nosnippet>841</a>                                }
-<a href=#842 id=842 data-nosnippet>842</a>                            }
-<a href=#843 id=843 data-nosnippet>843</a>                        };
-<a href=#844 id=844 data-nosnippet>844</a>
-<a href=#845 id=845 data-nosnippet>845</a>                        <span class="comment">// Update the stored event.
-<a href=#846 id=846 data-nosnippet>846</a>                        </span>repeat_data.current_repeat = <span class="prelude-val">Some</span>(event);
-<a href=#847 id=847 data-nosnippet>847</a>                    }
-<a href=#848 id=848 data-nosnippet>848</a>                }
-<a href=#849 id=849 data-nosnippet>849</a>
-<a href=#850 id=850 data-nosnippet>850</a>                <span class="comment">// Drop guard before calling user code.
-<a href=#851 id=851 data-nosnippet>851</a>                </span>drop(guard);
-<a href=#852 id=852 data-nosnippet>852</a>
-<a href=#853 id=853 data-nosnippet>853</a>                <span class="kw">let </span>raw_modifiers = RawModifiers {
-<a href=#854 id=854 data-nosnippet>854</a>                    depressed: mods_depressed,
-<a href=#855 id=855 data-nosnippet>855</a>                    latched: mods_latched,
-<a href=#856 id=856 data-nosnippet>856</a>                    locked: mods_locked,
-<a href=#857 id=857 data-nosnippet>857</a>                };
-<a href=#858 id=858 data-nosnippet>858</a>
-<a href=#859 id=859 data-nosnippet>859</a>                <span class="comment">// Always issue the modifiers update for the user.
-<a href=#860 id=860 data-nosnippet>860</a>                </span><span class="kw">let </span>modifiers = <span class="self">self</span>.update_modifiers();
-<a href=#861 id=861 data-nosnippet>861</a>                data.update_modifiers(conn, qh, keyboard, serial, modifiers, raw_modifiers, group);
-<a href=#862 id=862 data-nosnippet>862</a>            }
-<a href=#863 id=863 data-nosnippet>863</a>
-<a href=#864 id=864 data-nosnippet>864</a>            wl_keyboard::Event::RepeatInfo { rate, delay } =&gt; {
-<a href=#865 id=865 data-nosnippet>865</a>                <span class="kw">let </span>info = <span class="kw">if </span>rate != <span class="number">0 </span>{
-<a href=#866 id=866 data-nosnippet>866</a>                    RepeatInfo::Repeat {
-<a href=#867 id=867 data-nosnippet>867</a>                        rate: NonZeroU32::new(rate <span class="kw">as </span>u32).unwrap(),
-<a href=#868 id=868 data-nosnippet>868</a>                        delay: delay <span class="kw">as </span>u32,
-<a href=#869 id=869 data-nosnippet>869</a>                    }
-<a href=#870 id=870 data-nosnippet>870</a>                } <span class="kw">else </span>{
-<a href=#871 id=871 data-nosnippet>871</a>                    RepeatInfo::Disable
-<a href=#872 id=872 data-nosnippet>872</a>                };
-<a href=#873 id=873 data-nosnippet>873</a>
-<a href=#874 id=874 data-nosnippet>874</a>                <span class="attr">#[cfg(feature = <span class="string">"calloop"</span>)]
-<a href=#875 id=875 data-nosnippet>875</a>                </span>{
-<a href=#876 id=876 data-nosnippet>876</a>                    <span class="kw">if let </span><span class="prelude-val">Some</span>(repeat_data) = <span class="self">self</span>.repeat_data.lock().unwrap().as_mut() {
-<a href=#877 id=877 data-nosnippet>877</a>                        repeat_data.repeat_info = info;
-<a href=#878 id=878 data-nosnippet>878</a>                    }
-<a href=#879 id=879 data-nosnippet>879</a>                }
-<a href=#880 id=880 data-nosnippet>880</a>                data.update_repeat_info(conn, qh, keyboard, info);
-<a href=#881 id=881 data-nosnippet>881</a>            }
-<a href=#882 id=882 data-nosnippet>882</a>
-<a href=#883 id=883 data-nosnippet>883</a>            <span class="kw">_ </span>=&gt; <span class="macro">unreachable!</span>(),
-<a href=#884 id=884 data-nosnippet>884</a>        }
-<a href=#885 id=885 data-nosnippet>885</a>    }
-<a href=#886 id=886 data-nosnippet>886</a>}
+<a href=#765 id=765 data-nosnippet>765</a>                                                        repeat_data.repeat_token = <span class="prelude-val">None</span>;
+<a href=#766 id=766 data-nosnippet>766</a>                                                        <span class="kw">return </span>TimeoutAction::Drop;
+<a href=#767 id=767 data-nosnippet>767</a>                                                    }
+<a href=#768 id=768 data-nosnippet>768</a>                                                    <span class="kw">let </span>key = key.as_mut().unwrap();
+<a href=#769 id=769 data-nosnippet>769</a>                                                    <span class="comment">// If surface was closed while focused, no `Leave`
+<a href=#770 id=770 data-nosnippet>770</a>                                                    // event occurred.
+<a href=#771 id=771 data-nosnippet>771</a>                                                    </span><span class="kw">if </span>!key.surface.is_alive() {
+<a href=#772 id=772 data-nosnippet>772</a>                                                        repeat_data.repeat_token = <span class="prelude-val">None</span>;
+<a href=#773 id=773 data-nosnippet>773</a>                                                        <span class="kw">return </span>TimeoutAction::Drop;
+<a href=#774 id=774 data-nosnippet>774</a>                                                    }
+<a href=#775 id=775 data-nosnippet>775</a>                                                    key.key.time += <span class="kw">if </span>key.is_first {
+<a href=#776 id=776 data-nosnippet>776</a>                                                        key.is_first = <span class="bool-val">false</span>;
+<a href=#777 id=777 data-nosnippet>777</a>                                                        delay
+<a href=#778 id=778 data-nosnippet>778</a>                                                    } <span class="kw">else </span>{
+<a href=#779 id=779 data-nosnippet>779</a>                                                        gap.as_millis() <span class="kw">as </span>u32
+<a href=#780 id=780 data-nosnippet>780</a>                                                    };
+<a href=#781 id=781 data-nosnippet>781</a>                                                    callback(state, <span class="kw-2">&amp;</span>kbd, key.key.clone());
+<a href=#782 id=782 data-nosnippet>782</a>                                                    TimeoutAction::ToDuration(gap)
+<a href=#783 id=783 data-nosnippet>783</a>                                                },
+<a href=#784 id=784 data-nosnippet>784</a>                                            ) {
+<a href=#785 id=785 data-nosnippet>785</a>                                                repeat_data.repeat_token = <span class="prelude-val">Some</span>(token);
+<a href=#786 id=786 data-nosnippet>786</a>                                            }
+<a href=#787 id=787 data-nosnippet>787</a>                                        }
+<a href=#788 id=788 data-nosnippet>788</a>                                    }
+<a href=#789 id=789 data-nosnippet>789</a>                                }
+<a href=#790 id=790 data-nosnippet>790</a>                            }
+<a href=#791 id=791 data-nosnippet>791</a>
+<a href=#792 id=792 data-nosnippet>792</a>                            <span class="kw">_ </span>=&gt; <span class="macro">unreachable!</span>(),
+<a href=#793 id=793 data-nosnippet>793</a>                        }
+<a href=#794 id=794 data-nosnippet>794</a>                    };
+<a href=#795 id=795 data-nosnippet>795</a>                }
+<a href=#796 id=796 data-nosnippet>796</a>
+<a href=#797 id=797 data-nosnippet>797</a>                WEnum::Unknown(unknown) =&gt; {
+<a href=#798 id=798 data-nosnippet>798</a>                    <span class="macro">log::warn!</span>(target: <span class="string">"sctk"</span>, <span class="string">"{}: compositor sends invalid key state: {:x}"</span>, keyboard.id(), unknown);
+<a href=#799 id=799 data-nosnippet>799</a>                }
+<a href=#800 id=800 data-nosnippet>800</a>            },
+<a href=#801 id=801 data-nosnippet>801</a>
+<a href=#802 id=802 data-nosnippet>802</a>            wl_keyboard::Event::Modifiers {
+<a href=#803 id=803 data-nosnippet>803</a>                serial,
+<a href=#804 id=804 data-nosnippet>804</a>                mods_depressed,
+<a href=#805 id=805 data-nosnippet>805</a>                mods_latched,
+<a href=#806 id=806 data-nosnippet>806</a>                mods_locked,
+<a href=#807 id=807 data-nosnippet>807</a>                group,
+<a href=#808 id=808 data-nosnippet>808</a>            } =&gt; {
+<a href=#809 id=809 data-nosnippet>809</a>                <span class="kw">let </span><span class="kw-2">mut </span>guard = <span class="self">self</span>.xkb_state.lock().unwrap();
+<a href=#810 id=810 data-nosnippet>810</a>
+<a href=#811 id=811 data-nosnippet>811</a>                <span class="kw">let </span>state = <span class="kw">match </span>guard.as_mut() {
+<a href=#812 id=812 data-nosnippet>812</a>                    <span class="prelude-val">Some</span>(state) =&gt; state,
+<a href=#813 id=813 data-nosnippet>813</a>                    <span class="prelude-val">None </span>=&gt; <span class="kw">return</span>,
+<a href=#814 id=814 data-nosnippet>814</a>                };
+<a href=#815 id=815 data-nosnippet>815</a>
+<a href=#816 id=816 data-nosnippet>816</a>                <span class="comment">// Apply the new xkb state with the new modifiers.
+<a href=#817 id=817 data-nosnippet>817</a>                </span><span class="kw">let _ </span>= state.update_mask(mods_depressed, mods_latched, mods_locked, <span class="number">0</span>, <span class="number">0</span>, group);
+<a href=#818 id=818 data-nosnippet>818</a>
+<a href=#819 id=819 data-nosnippet>819</a>                <span class="comment">// Update the currently repeating key if any.
+<a href=#820 id=820 data-nosnippet>820</a>                </span><span class="attr">#[cfg(feature = <span class="string">"calloop"</span>)]
+<a href=#821 id=821 data-nosnippet>821</a>                </span><span class="kw">if let </span><span class="prelude-val">Some</span>(repeat_data) = <span class="self">self</span>.repeat_data.lock().unwrap().as_mut() {
+<a href=#822 id=822 data-nosnippet>822</a>                    <span class="kw">if let </span><span class="prelude-val">Some</span>(<span class="kw-2">mut </span>event) = repeat_data.current_repeat.take() {
+<a href=#823 id=823 data-nosnippet>823</a>                        <span class="comment">// Apply new modifiers to get new utf8.
+<a href=#824 id=824 data-nosnippet>824</a>                        </span>event.key.utf8 = {
+<a href=#825 id=825 data-nosnippet>825</a>                            <span class="kw">let </span><span class="kw-2">mut </span>compose = <span class="self">self</span>.xkb_compose.lock().unwrap();
+<a href=#826 id=826 data-nosnippet>826</a>
+<a href=#827 id=827 data-nosnippet>827</a>                            <span class="kw">match </span>compose.as_mut() {
+<a href=#828 id=828 data-nosnippet>828</a>                                <span class="prelude-val">Some</span>(compose) =&gt; <span class="kw">match </span>compose.feed(event.key.keysym) {
+<a href=#829 id=829 data-nosnippet>829</a>                                    xkb::FeedResult::Ignored =&gt; <span class="prelude-val">None</span>,
+<a href=#830 id=830 data-nosnippet>830</a>                                    xkb::FeedResult::Accepted =&gt; <span class="kw">match </span>compose.status() {
+<a href=#831 id=831 data-nosnippet>831</a>                                        xkb::Status::Composed =&gt; compose.utf8(),
+<a href=#832 id=832 data-nosnippet>832</a>                                        xkb::Status::Nothing =&gt; <span class="prelude-val">Some</span>(
+<a href=#833 id=833 data-nosnippet>833</a>                                            state
+<a href=#834 id=834 data-nosnippet>834</a>                                                .key_get_utf8(KeyCode::new(event.key.raw_code + <span class="number">8</span>)),
+<a href=#835 id=835 data-nosnippet>835</a>                                        ),
+<a href=#836 id=836 data-nosnippet>836</a>                                        <span class="kw">_ </span>=&gt; <span class="prelude-val">None</span>,
+<a href=#837 id=837 data-nosnippet>837</a>                                    },
+<a href=#838 id=838 data-nosnippet>838</a>                                },
+<a href=#839 id=839 data-nosnippet>839</a>
+<a href=#840 id=840 data-nosnippet>840</a>                                <span class="comment">// No compose.
+<a href=#841 id=841 data-nosnippet>841</a>                                </span><span class="prelude-val">None </span>=&gt; {
+<a href=#842 id=842 data-nosnippet>842</a>                                    <span class="prelude-val">Some</span>(state.key_get_utf8(KeyCode::new(event.key.raw_code + <span class="number">8</span>)))
+<a href=#843 id=843 data-nosnippet>843</a>                                }
+<a href=#844 id=844 data-nosnippet>844</a>                            }
+<a href=#845 id=845 data-nosnippet>845</a>                        };
+<a href=#846 id=846 data-nosnippet>846</a>
+<a href=#847 id=847 data-nosnippet>847</a>                        <span class="comment">// Update the stored event.
+<a href=#848 id=848 data-nosnippet>848</a>                        </span>repeat_data.current_repeat = <span class="prelude-val">Some</span>(event);
+<a href=#849 id=849 data-nosnippet>849</a>                    }
+<a href=#850 id=850 data-nosnippet>850</a>                }
+<a href=#851 id=851 data-nosnippet>851</a>
+<a href=#852 id=852 data-nosnippet>852</a>                <span class="comment">// Drop guard before calling user code.
+<a href=#853 id=853 data-nosnippet>853</a>                </span>drop(guard);
+<a href=#854 id=854 data-nosnippet>854</a>
+<a href=#855 id=855 data-nosnippet>855</a>                <span class="kw">let </span>raw_modifiers = RawModifiers {
+<a href=#856 id=856 data-nosnippet>856</a>                    depressed: mods_depressed,
+<a href=#857 id=857 data-nosnippet>857</a>                    latched: mods_latched,
+<a href=#858 id=858 data-nosnippet>858</a>                    locked: mods_locked,
+<a href=#859 id=859 data-nosnippet>859</a>                };
+<a href=#860 id=860 data-nosnippet>860</a>
+<a href=#861 id=861 data-nosnippet>861</a>                <span class="comment">// Always issue the modifiers update for the user.
+<a href=#862 id=862 data-nosnippet>862</a>                </span><span class="kw">let </span>modifiers = <span class="self">self</span>.update_modifiers();
+<a href=#863 id=863 data-nosnippet>863</a>                data.update_modifiers(conn, qh, keyboard, serial, modifiers, raw_modifiers, group);
+<a href=#864 id=864 data-nosnippet>864</a>            }
+<a href=#865 id=865 data-nosnippet>865</a>
+<a href=#866 id=866 data-nosnippet>866</a>            wl_keyboard::Event::RepeatInfo { rate, delay } =&gt; {
+<a href=#867 id=867 data-nosnippet>867</a>                <span class="kw">let </span>info = <span class="kw">if </span>rate != <span class="number">0 </span>{
+<a href=#868 id=868 data-nosnippet>868</a>                    RepeatInfo::Repeat {
+<a href=#869 id=869 data-nosnippet>869</a>                        rate: NonZeroU32::new(rate <span class="kw">as </span>u32).unwrap(),
+<a href=#870 id=870 data-nosnippet>870</a>                        delay: delay <span class="kw">as </span>u32,
+<a href=#871 id=871 data-nosnippet>871</a>                    }
+<a href=#872 id=872 data-nosnippet>872</a>                } <span class="kw">else </span>{
+<a href=#873 id=873 data-nosnippet>873</a>                    RepeatInfo::Disable
+<a href=#874 id=874 data-nosnippet>874</a>                };
+<a href=#875 id=875 data-nosnippet>875</a>
+<a href=#876 id=876 data-nosnippet>876</a>                <span class="attr">#[cfg(feature = <span class="string">"calloop"</span>)]
+<a href=#877 id=877 data-nosnippet>877</a>                </span>{
+<a href=#878 id=878 data-nosnippet>878</a>                    <span class="kw">if let </span><span class="prelude-val">Some</span>(repeat_data) = <span class="self">self</span>.repeat_data.lock().unwrap().as_mut() {
+<a href=#879 id=879 data-nosnippet>879</a>                        repeat_data.repeat_info = info;
+<a href=#880 id=880 data-nosnippet>880</a>                    }
+<a href=#881 id=881 data-nosnippet>881</a>                }
+<a href=#882 id=882 data-nosnippet>882</a>                data.update_repeat_info(conn, qh, keyboard, info);
+<a href=#883 id=883 data-nosnippet>883</a>            }
+<a href=#884 id=884 data-nosnippet>884</a>
+<a href=#885 id=885 data-nosnippet>885</a>            <span class="kw">_ </span>=&gt; <span class="macro">unreachable!</span>(),
+<a href=#886 id=886 data-nosnippet>886</a>        }
+<a href=#887 id=887 data-nosnippet>887</a>    }
+<a href=#888 id=888 data-nosnippet>888</a>}
 </code></pre></div></section></main></body></html>
