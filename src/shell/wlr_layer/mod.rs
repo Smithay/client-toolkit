@@ -38,7 +38,7 @@ impl LayerShell {
             + LayerShellHandler
             + 'static,
     {
-        let wlr_layer_shell = globals.bind(qh, 1..=4, GlobalData)?;
+        let wlr_layer_shell = globals.bind(qh, 1..=5, GlobalData)?;
         Ok(LayerShell { wlr_layer_shell })
     }
 
@@ -140,6 +140,18 @@ impl LayerSurface {
     pub fn set_exclusive_zone(&self, zone: i32) {
         match self.0.kind {
             SurfaceKind::Wlr(ref wlr) => wlr.set_exclusive_zone(zone),
+        }
+    }
+
+    pub fn set_exclusive_edge(&self, edge: Anchor) {
+        match self.0.kind {
+            SurfaceKind::Wlr(ref wlr) => {
+                if wlr.version() >= 5 {
+                    wlr.set_exclusive_edge(zwlr_layer_surface_v1::Anchor::from_bits_truncate(
+                        edge.bits(),
+                    ))
+                }
+            }
         }
     }
 
